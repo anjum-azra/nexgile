@@ -363,7 +363,7 @@ export default function DashboardLayout() {
         </header>
 
         {/* Page Outlet with subtle transition */}
-        <main key={location.pathname} className="flex-1 p-4 sm:p-7 max-w-[1520px] w-full mx-auto page-enter">
+        <main key={location.pathname} className="flex-1 p-4 pb-24 sm:p-7 sm:pb-24 max-w-[1520px] w-full mx-auto page-enter">
           <Outlet />
         </main>
       </div>

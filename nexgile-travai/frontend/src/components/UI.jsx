@@ -5,9 +5,10 @@ import { FALLBACK_SVG } from '../lib/images';
 export function EditorialImage({ src, alt, fallback = FALLBACK_SVG, className = '', imgClassName = '' }) {
   const [imgSrc, setImgSrc] = useState(src || fallback);
   const [loaded, setLoaded] = useState(false);
+  const hasPosition = /\b(absolute|fixed|sticky)\b/.test(className);
 
   return (
-    <div className={`relative overflow-hidden bg-[#142D26] ${className}`}>
+    <div className={`${hasPosition ? '' : 'relative'} overflow-hidden bg-[#142D26] ${className}`}>
       {!loaded && <div className="absolute inset-0 skeleton opacity-40" />}
       <img
         src={imgSrc}

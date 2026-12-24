@@ -429,7 +429,7 @@ export default function OverviewPage() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={property_performance} barCategoryGap="24%">
                 <CartesianGrid strokeDasharray="3 3" stroke="#E7E3DA" vertical={false} />
-                <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#747D75' }} axisLine={false} tickLine={false} />
+                <XAxis dataKey="name" interval={0} tick={{ fontSize: 10, fill: '#747D75' }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 11, fill: '#747D75' }} axisLine={false} tickLine={false} tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} />
                 <Tooltip content={<LuxuryChartTooltip currency />} />
                 <Bar dataKey="revenue" name="Revenue" fill="#142D26" radius={[5, 5, 0, 0]} />

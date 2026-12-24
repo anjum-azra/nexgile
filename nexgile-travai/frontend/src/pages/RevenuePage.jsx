@@ -202,7 +202,7 @@ export default function RevenuePage() {
                 type="button"
                 onClick={() => setSim({ ...sim, weekend: !sim.weekend })}
                 className={`px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors ${
-                  sim.weekend ? 'bg-[#142D26] text-[#F8F5EE] border-[#142D26]' : 'bg-[#FCFBF8] text-[#747D75] border-[#D6D0C4]'
+                  sim.weekend ? 'bg-[#142D26] text-[#F8F5EE] border-[#142D26]' : 'bg-[#F8F5EE] text-[#202822] border-[#C9C2B3] hover:border-[#142D26]'
                 }`}
               >
                 Weekend Demand (+15%)
@@ -211,7 +211,7 @@ export default function RevenuePage() {
                 type="button"
                 onClick={() => setSim({ ...sim, peakSeason: !sim.peakSeason })}
                 className={`px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors ${
-                  sim.peakSeason ? 'bg-[#142D26] text-[#F8F5EE] border-[#142D26]' : 'bg-[#FCFBF8] text-[#747D75] border-[#D6D0C4]'
+                  sim.peakSeason ? 'bg-[#142D26] text-[#F8F5EE] border-[#142D26]' : 'bg-[#F8F5EE] text-[#202822] border-[#C9C2B3] hover:border-[#142D26]'
                 }`}
               >
                 Peak Season (+25%)
