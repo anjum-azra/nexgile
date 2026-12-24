@@ -44,7 +44,7 @@ def _call_gemini(prompt: str, system_instruction: str = "") -> Optional[str]:
         client = genai.Client(api_key=settings.GEMINI_API_KEY)
         full_prompt = f"{system_instruction}\n\n{prompt}" if system_instruction else prompt
         response = client.models.generate_content(
-            model=settings.GEMINI_MODEL or "gemini-2.0-flash",
+            model=settings.GEMINI_MODEL or "gemini-3.5-flash-lite",
             contents=full_prompt,
         )
         text = getattr(response, "text", None)
