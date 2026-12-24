@@ -22,27 +22,21 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      <div className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+      <div className="fixed bottom-5 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-5 z-[100] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] sm:w-full pointer-events-none">
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`pointer-events-auto flex items-start gap-2.5 rounded-lg border px-4 py-3 text-sm shadow-lg bg-white ${
-              t.type === 'error'
-                ? 'border-rose-200 text-rose-800'
-                : t.type === 'info'
-                ? 'border-blue-200 text-blue-800'
-                : 'border-teal-200 text-teal-800'
-            }`}
+            className="pointer-events-auto flex items-start gap-2.5 rounded-[10px] border px-4 py-3 text-xs sm:text-sm shadow-elevated bg-[#151917] text-[#F8F5EE] border-[#C5A46D]/35 page-enter"
           >
             {t.type === 'error' ? (
-              <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-rose-600" />
+              <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-[#D98272]" />
             ) : t.type === 'info' ? (
-              <Info className="w-4 h-4 mt-0.5 shrink-0 text-blue-600" />
+              <Info className="w-4 h-4 mt-0.5 shrink-0 text-[#C5A46D]" />
             ) : (
-              <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-teal-600" />
+              <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#A4B3A5]" />
             )}
             <span className="flex-1 leading-snug">{t.message}</span>
-            <button onClick={() => remove(t.id)} className="text-slate-400 hover:text-slate-600">
+            <button onClick={() => remove(t.id)} className="text-[#747D75] hover:text-[#F8F5EE] transition-colors">
               <X className="w-4 h-4" />
             </button>
           </div>

@@ -21,44 +21,49 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-6">
+      <div>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C5A46D]">Workspace Configuration</p>
+        <h1 className="font-serif text-3xl sm:text-4xl font-normal text-[#142D26] mt-1">Settings &amp; Governance</h1>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="card p-6 space-y-4">
-          <div className="flex items-center gap-2 text-slate-900 font-semibold text-sm">
-            <Shield className="w-4 h-4 text-blue-700" /> Account & Role Profile
+        <div className="luxury-card p-6 space-y-4">
+          <div className="flex items-center gap-2 font-serif text-xl text-[#142D26]">
+            <Shield className="w-4 h-4 text-[#C5A46D]" /> Account Profile
           </div>
-          <div className="grid grid-cols-2 gap-4 text-xs">
-            <div className="p-3 bg-slate-50 rounded-lg"><span className="text-slate-500 block">Full Name</span><strong className="text-sm">{user?.full_name}</strong></div>
-            <div className="p-3 bg-slate-50 rounded-lg"><span className="text-slate-500 block">Role</span><strong className="text-sm uppercase text-blue-700">{user?.role}</strong></div>
-            <div className="p-3 bg-slate-50 rounded-lg col-span-2"><span className="text-slate-500 block">Email</span><strong className="text-sm">{user?.email}</strong></div>
+          <div className="grid grid-cols-2 gap-3 text-xs">
+            <div className="luxury-surface p-3.5"><span className="text-[#747D75] block text-[10px] uppercase tracking-[0.12em]">Name</span><strong className="text-sm text-[#142D26] mt-0.5 block">{user?.full_name}</strong></div>
+            <div className="luxury-surface p-3.5"><span className="text-[#747D75] block text-[10px] uppercase tracking-[0.12em]">Role</span><strong className="text-sm uppercase text-[#7D6133] mt-0.5 block">{user?.role}</strong></div>
+            <div className="luxury-surface p-3.5 col-span-2"><span className="text-[#747D75] block text-[10px] uppercase tracking-[0.12em]">Email</span><strong className="text-sm text-[#142D26] mt-0.5 block">{user?.email}</strong></div>
           </div>
         </div>
 
-        <div className="card p-6 space-y-4">
-          <div className="flex items-center gap-2 text-slate-900 font-semibold text-sm">
-            <Server className="w-4 h-4 text-teal-600" /> System & AI Configuration
+        <div className="rounded-[12px] bg-[#142D26] text-[#F8F5EE] border border-[#1F4238] p-6 space-y-4">
+          <div className="flex items-center gap-2 font-serif text-xl">
+            <Server className="w-4 h-4 text-[#C5A46D]" /> Platform Status
           </div>
           <div className="space-y-2.5 text-xs">
-            <div className="flex justify-between p-3 bg-slate-50 rounded-lg">
-              <span className="text-slate-500">Backend API Status</span>
-              <span className="font-semibold text-teal-700">{health?.status || 'connecting...'}</span>
+            <div className="flex justify-between p-3.5 rounded-lg bg-white/5 border border-white/10">
+              <span className="text-[#A4B3A5]">API Health</span>
+              <span className="font-semibold text-[#F8F5EE] capitalize">{health?.status || 'checking...'}</span>
             </div>
-            <div className="flex justify-between p-3 bg-slate-50 rounded-lg">
-              <span className="text-slate-500">AI Concierge Mode</span>
-              <span className="font-semibold text-blue-700 flex items-center gap-1"><Sparkles className="w-3.5 h-3.5" /> {health?.ai_mode || '—'}</span>
+            <div className="flex justify-between p-3.5 rounded-lg bg-white/5 border border-white/10">
+              <span className="text-[#A4B3A5]">AI Concierge Engine</span>
+              <span className="font-semibold text-[#C5A46D] flex items-center gap-1"><Sparkles className="w-3.5 h-3.5" /> {health?.ai_mode || '—'}</span>
             </div>
-            <p className="text-[11px] text-slate-500 pt-1">
-              To enable live Gemini responses, add <code>GEMINI_API_KEY</code> and <code>GEMINI_MODEL</code> to <code>backend/.env</code> and restart FastAPI. API keys are never exposed to the browser.
+            <p className="text-[11px] text-[#A4B3A5] pt-1 leading-relaxed">
+              API credentials reside exclusively inside <code>backend/.env</code> and are never transmitted to the browser.
             </p>
           </div>
         </div>
       </div>
 
       {user?.role === 'admin' && users.length > 0 && (
-        <div className="card overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-100 font-semibold text-sm text-slate-900">Registered Users (RBAC)</div>
+        <div className="luxury-card overflow-hidden">
+          <div className="px-6 py-4 border-b border-[#E7E3DA] font-serif text-xl text-[#142D26]">Access Directory (RBAC)</div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+              <thead className="bg-[#F2EDE2]/70 text-[10px] uppercase tracking-[0.14em] text-[#747D75]">
                 <tr>
                   <th className="px-5 py-3 text-left">Name</th>
                   <th className="px-5 py-3 text-left">Email</th>
@@ -66,13 +71,13 @@ export default function SettingsPage() {
                   <th className="px-5 py-3 text-left">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#E7E3DA]">
                 {users.map((u) => (
-                  <tr key={u.id}>
-                    <td className="px-5 py-3 font-medium">{u.full_name}</td>
-                    <td className="px-5 py-3 text-xs text-slate-600">{u.email}</td>
-                    <td className="px-5 py-3"><span className="badge bg-blue-50 text-blue-700 uppercase">{u.role}</span></td>
-                    <td className="px-5 py-3 text-xs">{u.is_active ? 'Active' : 'Disabled'}</td>
+                  <tr key={u.id} className="hover:bg-[#F2EDE2]/35">
+                    <td className="px-5 py-3.5 font-medium text-[#202822]">{u.full_name}</td>
+                    <td className="px-5 py-3.5 text-xs text-[#747D75]">{u.email}</td>
+                    <td className="px-5 py-3.5"><span className="luxury-badge bg-[#F5EFE2] text-[#7D6133] border border-[#C5A46D]/40 uppercase">{u.role}</span></td>
+                    <td className="px-5 py-3.5 text-xs text-[#142D26] font-medium">{u.is_active ? 'Active' : 'Disabled'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -82,27 +87,27 @@ export default function SettingsPage() {
       )}
 
       {(user?.role === 'admin' || user?.role === 'staff') && logs.length > 0 && (
-        <div className="card overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-100 font-semibold text-sm text-slate-900 flex items-center gap-2">
-            <History className="w-4 h-4 text-slate-500" /> Recent Audit Logs
+        <div className="luxury-card overflow-hidden">
+          <div className="px-6 py-4 border-b border-[#E7E3DA] font-serif text-xl text-[#142D26] flex items-center gap-2">
+            <History className="w-4 h-4 text-[#C5A46D]" /> Audit Trail
           </div>
           <div className="overflow-x-auto max-h-80">
             <table className="w-full text-xs">
-              <thead className="bg-slate-50 uppercase text-slate-500 sticky top-0">
+              <thead className="bg-[#F2EDE2]/70 text-[10px] uppercase tracking-[0.14em] text-[#747D75] sticky top-0">
                 <tr>
-                  <th className="px-4 py-2.5 text-left">Action</th>
-                  <th className="px-4 py-2.5 text-left">Actor</th>
-                  <th className="px-4 py-2.5 text-left">Entity</th>
-                  <th className="px-4 py-2.5 text-left">Details</th>
+                  <th className="px-5 py-3 text-left">Action</th>
+                  <th className="px-5 py-3 text-left">Actor</th>
+                  <th className="px-5 py-3 text-left">Entity</th>
+                  <th className="px-5 py-3 text-left">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#E7E3DA]">
                 {logs.map((l) => (
-                  <tr key={l.id}>
-                    <td className="px-4 py-2.5 font-mono font-semibold text-slate-800">{l.action}</td>
-                    <td className="px-4 py-2.5 text-slate-600">{l.user_email}</td>
-                    <td className="px-4 py-2.5 text-slate-500">{l.entity_type} #{l.entity_id}</td>
-                    <td className="px-4 py-2.5 text-slate-600">{l.details}</td>
+                  <tr key={l.id} className="hover:bg-[#F2EDE2]/35">
+                    <td className="px-5 py-2.5 font-mono font-semibold text-[#142D26]">{l.action}</td>
+                    <td className="px-5 py-2.5 text-[#747D75]">{l.user_email}</td>
+                    <td className="px-5 py-2.5 text-[#747D75]">{l.entity_type} #{l.entity_id}</td>
+                    <td className="px-5 py-2.5 text-[#202822]">{l.details}</td>
                   </tr>
                 ))}
               </tbody>
