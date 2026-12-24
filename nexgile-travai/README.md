@@ -19,6 +19,41 @@ An enterprise-grade, editorial hospitality management & travel discovery platfor
 
 ---
 
+## Technology Stack
+
+### Frontend
+| Technology | Purpose |
+|---|---|
+| **React 18** | Component-driven UI architecture |
+| **Vite 6** | Fast dev server, HMR, API proxy, and production bundler |
+| **Tailwind CSS 3.4** | Custom luxury design tokens (colors, typography, spacing, shadows) |
+| **React Router DOM 6** | Client-side routing and role-based protected routes |
+| **Axios** | HTTP client with JWT request/response interceptors |
+| **Recharts 2.15** | Area, bar, composed, and donut charts with custom dark tooltips |
+| **Lucide React** | Consistent, refined iconography |
+| **Google Fonts** | `Playfair Display`, `Cormorant Garamond`, and `Manrope` |
+
+### Backend
+| Technology | Purpose |
+|---|---|
+| **Python 3.12** | Backend runtime |
+| **FastAPI** | Modular REST API framework with automatic OpenAPI/Swagger docs |
+| **Uvicorn** | ASGI web server |
+| **SQLAlchemy 2.0** | ORM with relational foreign keys across 17 normalized tables |
+| **SQLite** | Embedded local database with automatic idempotent seeding |
+| **Pydantic 2** | Request/response validation and serialization schemas |
+| **PyJWT** | Stateless JWT token creation and verification |
+| **bcrypt** | Salted password hashing |
+| **Google Gen AI SDK (`google-genai`)** | Live Gemini integration (`gemini-3.5-flash-lite`) with rule-based fallback |
+| **python-dotenv** | Secure `.env` configuration management |
+
+### Architecture Highlights
+- **Authentication & RBAC:** JWT bearer auth enforced on the backend for `admin`, `staff`, and `guest` roles.
+- **CSV Reporting:** Streaming CSV generation for bookings and property revenue reports.
+- **No Unnecessary Infrastructure:** No Flask, Django, PostgreSQL, Docker, or Redis required for local execution.
+
+---
+
 ## Demo Login Credentials
 
 One-click **Director / Staff / Guest** demo buttons are available directly on `/login`.
