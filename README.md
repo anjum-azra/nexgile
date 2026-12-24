@@ -219,3 +219,19 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 - **Payments:** Simulated only — no live payment gateway is integrated.
 - **Pricing & Forecasting:** Explicitly labeled as **rule-based** dynamic pricing and **3-month moving average** statistical forecasting (not a trained ML model).
 - **Travel Marketplace External Inventory:** Hotels and rooms reflect live SQLite records; packages, local experiences, and transfers are clearly labeled **simulated demonstration inventory** (no live airline, OTA, or GDS APIs).
+
+
+<img width="1319" height="622" alt="image" src="https://github.com/user-attachments/assets/284510da-0c11-4680-9696-f1d1a48ab72e" />
+
+<img width="1325" height="654" alt="image" src="https://github.com/user-attachments/assets/d3faff7b-4fbe-4f8d-9bf8-71c5247d973f" />
+
+<img width="1329" height="737" alt="image" src="https://github.com/user-attachments/assets/6199b724-e256-4d3b-9bc8-1dbb39d7ea87" />
+
+<img width="1343" height="669" alt="image" src="https://github.com/user-attachments/assets/65599d2c-0a5f-4236-968d-e67c4f4c1759" />
+
+<img width="1335" height="611" alt="image" src="https://github.com/user-attachments/assets/cb61c9c2-f5ed-450d-9200-23e15d306798" />
+
+
+
+
+
