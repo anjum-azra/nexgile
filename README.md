@@ -231,6 +231,9 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 
 <img width="1335" height="611" alt="image" src="https://github.com/user-attachments/assets/cb61c9c2-f5ed-450d-9200-23e15d306798" />
 
+## Author
+
+- **anjum azra** — `pathananjum2006@gmail.com`
 
 
 
